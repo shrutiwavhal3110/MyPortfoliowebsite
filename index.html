@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CHANGE: page title and description -->
+<title>Shruti Wavhal | Aspiring Cloud Application Developer</title>
+<meta name="description" content="Portfolio of Shruti Wavhal, an aspiring Cloud Application Developer.">
+<style>
+/* ===== THEME COLOURS (edit here to change the look) ===== */
+:root{--bg:#0a1128;--bg2:#0f1a3a;--card:#131f45;--text:#e6ecff;--muted:#a3b0d6;--blue:#3b82f6;--cyan:#22d3ee;--line:#243461;--shadow:0 10px 30px rgba(0,0,0,.35);--glow:0 0 24px rgba(34,211,238,.25);--nav:rgba(10,17,40,.88)}
+[data-theme="light"]{--bg:#f3f7ff;--bg2:#e6eefc;--card:#fff;--text:#0f1a3a;--muted:#46547d;--blue:#1d4ed8;--cyan:#0e7490;--line:#cdd9f2;--shadow:0 10px 30px rgba(15,26,58,.12);--glow:0 0 18px rgba(29,78,216,.15);--nav:rgba(243,247,255,.92)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,92%);margin:auto}
+section{padding:88px 0}
+section:nth-of-type(even){background:var(--bg2)}
+h1,h2,h3{line-height:1.2}
+h2{font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:12px}
+.sub{color:var(--muted);margin-bottom:44px;max-width:60ch}
+.grad{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:600;border:2px solid var(--blue);background:transparent;color:var(--text);cursor:pointer;font-size:1rem;font-family:inherit;transition:.25s}
+.btn.primary{background:linear-gradient(90deg,var(--blue),var(--cyan));border-color:transparent;color:#04101f}
+.btn:hover{transform:translateY(-3px);box-shadow:var(--glow)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow);transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:var(--shadow),var(--glow)}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:none}
+
+/* ===== NAVBAR ===== */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--nav);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:800;font-size:1.25rem}
+.links{display:flex;gap:6px;list-style:none;align-items:center}
+.links a{padding:8px 12px;border-radius:8px;color:var(--muted);font-size:.95rem;transition:.2s}
+.links a:hover,.links a.active{color:var(--cyan);background:rgba(34,211,238,.1)}
+.links a.active{box-shadow:inset 0 -2px 0 var(--cyan)}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--text);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+.icon-btn:hover{border-color:var(--cyan)}
+#menuBtn{display:none}
+@media(max-width:900px){
+ #menuBtn{display:block}
+ .links{position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:12px 4%;border-bottom:1px solid var(--line);display:none}
+ .links.open{display:flex}
+ .links a{display:block;width:100%}
+}
+
+/* ===== HERO ===== */
+#home{min-height:100vh;display:flex;align-items:center;padding-top:110px;background:radial-gradient(circle at 80% 20%,rgba(59,130,246,.22),transparent 45%),radial-gradient(circle at 10% 90%,rgba(34,211,238,.14),transparent 40%),var(--bg)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,6vw,3.8rem);margin:6px 0}
+.role{font-size:1.25rem;color:var(--cyan);font-weight:600}
+.typing{font-size:1.2rem;margin:12px 0;min-height:1.9em}
+.typing span{border-right:3px solid var(--cyan);padding-right:4px}
+.hero p.intro{color:var(--muted);max-width:56ch;margin-bottom:26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.social{display:flex;gap:12px}
+.social a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.25s}
+.social a:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:var(--glow);transform:translateY(-3px)}
+svg{width:20px;height:20px;fill:currentColor}
+.photo{justify-self:center;width:min(320px,70vw);aspect-ratio:1;border-radius:50%;padding:6px;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 0 40px rgba(34,211,238,.35);animation:float 5s ease-in-out infinite}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid var(--bg);background:var(--card);display:block}
+@keyframes float{50%{transform:translateY(-12px)}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center}.hero p.intro{margin-inline:auto}.cta,.social{justify-content:center}.photo{order:-1}}
+
+/* ===== ABOUT ===== */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.facts{list-style:none;display:grid;gap:14px}
+.facts li{display:flex;gap:10px;flex-wrap:wrap}
+.facts b{color:var(--cyan);min-width:150px}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+
+/* ===== SKILLS ===== */
+.cat{margin:34px 0 14px;font-size:1.2rem;color:var(--cyan)}
+.skill{display:flex;align-items:center;gap:14px;padding:18px 20px}
+.skill i{font-style:normal;font-size:1.6rem;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(59,130,246,.15)}
+.skill span{font-weight:600}
+
+/* ===== TIMELINE ===== */
+.timeline{position:relative;padding-left:34px;max-width:780px}
+.timeline:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--blue),var(--cyan));border-radius:3px}
+.tl{position:relative;margin-bottom:26px}
+.tl:before{content:"";position:absolute;left:-34px;top:26px;width:21px;height:21px;border-radius:50%;background:var(--bg);border:4px solid var(--cyan);box-shadow:var(--glow)}
+.tl h3{margin-bottom:6px}
+.tl p{color:var(--muted)}
+
+/* ===== PROJECTS ===== */
+.proj{display:flex;flex-direction:column;gap:12px}
+.proj ul{margin-left:18px;color:var(--muted);font-size:.95rem}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{font-size:.78rem;padding:4px 12px;border-radius:999px;background:rgba(34,211,238,.12);color:var(--cyan);border:1px solid rgba(34,211,238,.3)}
+.proj .cta{margin:auto 0 0;padding-top:8px}
+.proj .btn{padding:8px 16px;font-size:.9rem}
+.grid.wide{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+
+/* ===== CERTS ===== */
+.cert p{color:var(--muted);font-size:.95rem}
+.cert .btn{margin-top:14px;padding:8px 16px;font-size:.9rem}
+.extra{margin-top:28px;border-style:dashed}
+.extra ul{margin:10px 0 0 18px;color:var(--muted)}
+
+/* ===== CONTACT ===== */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:28px}
+.info{display:grid;gap:18px;align-content:start}
+.info p b{display:block;color:var(--cyan)}
+form{display:grid;gap:14px}
+label{font-size:.9rem;font-weight:600}
+input,textarea{width:100%;padding:12px 14px;margin-top:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+input:focus,textarea:focus{border-color:var(--cyan);outline:none;box-shadow:var(--glow)}
+textarea{min-height:130px;resize:vertical}
+.err{color:#ff8a8a;font-size:.82rem;min-height:1.1em;display:block}
+[data-theme="light"] .err{color:#b91c1c}
+#status{font-size:.92rem;color:var(--muted)}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+
+/* ===== FOOTER ===== */
+footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 24px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer h4{margin-bottom:10px;color:var(--cyan)}
+footer ul{list-style:none;display:grid;gap:6px;color:var(--muted)}
+footer a:hover{color:var(--cyan)}
+.fbot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:.88rem}
+@media(max-width:800px){.fgrid{grid-template-columns:1fr}}
+/* ===== EXTRA DETAILS ===== */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:60}
+.focus{margin-top:22px}
+.focus .card h3{margin-bottom:8px;color:var(--cyan);font-size:1.05rem}
+.focus .card p{color:var(--muted);font-size:.95rem}
+details{border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:.93rem}
+summary{cursor:pointer;font-weight:600;color:var(--text)}
+summary:hover{color:var(--cyan)}
+details ol{margin:10px 0 0 20px;display:grid;gap:4px}
+.tag{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:999px;border:1px dashed var(--line);color:var(--muted);margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+
+<!-- ================= NAVIGATION BAR ================= -->
+<header>
+<nav class="wrap" aria-label="Main navigation">
+  <!-- CHANGE: Shruti Wavhal (logo) -->
+  <a href="#home" class="logo grad">Shruti Wavhal</a>
+  <ul class="links" id="links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About Me</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;gap:8px">
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle light and dark mode">🌙</button>
+    <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+</header>
+
+<main>
+<!-- ================= HOME / PROFILE ================= -->
+<section id="home">
+<div class="wrap hero">
+  <div>
+    <p>Hello, I'm</p>
+    <!-- CHANGE: Full name -->
+    <h1 class="grad">Shruti</h1>
+    <p class="role">Aspiring Cloud Application Developer</p>
+    <!-- CHANGE: animated interests (see "phrases" in the script at the bottom) -->
+    <p class="typing">I'm into <span id="typed"></span></p>
+    <!-- CHANGE: short introduction -->
+    <p class="intro">B.Com (Computer Application) at C.T. Bora College, working towards a career as a cloud application developer. I enjoy building, deploying, and troubleshooting applications in the cloud, and I'm looking for an opportunity to apply my skills and keep learning.</p>
+    <div class="cta">
+      <!-- Place resume.pdf in the same folder as this file -->
+      <a class="btn primary" href="resume.pdf" download>Download Resume</a>
+      <a class="btn" href="#projects">View Projects</a>
+      <a class="btn" href="#contact">Contact Me</a>
+    </div>
+    <div class="social">
+      <!-- CHANGE: LinkedIn and GitHub URLs -->
+      <a href="https://www.linkedin.com/in/your-linkedin-profile" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9.75h4V21H3zM9.75 9.75h3.83v1.54h.05c.53-1 1.84-2.07 3.78-2.07 4.04 0 4.79 2.66 4.79 6.12V21h-4v-4.9c0-1.17-.02-2.67-1.63-2.67s-1.88 1.27-1.88 2.59V21h-4z"/></svg></a>
+      <a href="https://github.com/your-github-username" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg></a>
+    </div>
+  </div>
+  <!-- Use a local image named profile.jpg in the same folder -->
+  <div class="photo"><img src="shruti.jpeg" alt="Portrait of Shruti Wavhal" width="320" height="320"></div>
+</div>
+</section>
+
+<!-- ================= ABOUT ME ================= -->
+<section id="about">
+<div class="wrap">
+  <h2 class="reveal">About Me</h2>
+  <p class="sub reveal">A little about who I am and where I'm headed.</p>
+  <div class="about">
+    <!-- CHANGE: introduction text -->
+    <div class="card reveal">
+      <p>I'm passionate about technology and how cloud computing lets people build and scale applications quickly. I enjoy solving problems, understanding how systems fit together, and learning something new every week.</p>
+      <br>
+      <p>I learn best by doing: setting up servers, deploying websites, and fixing what breaks along the way.</p>
+    </div>
+    <!-- CHANGE: all the details below -->
+    <ul class="facts card reveal">
+      <li><b>Name:</b> Shruti Wavhal</li>
+      <li><b>Location:</b> Your City</li>
+      <li><b>Qualification:</b> B.Com (Computer Application)</li>
+      <li><b>College:</b> C.T. Bora College</li>
+      <li><b>Interests:</b> Cloud Computing, DevOps, Web Development</li>
+      <li><b>Career Objective:</b> To work as a cloud application developer</li>
+    </ul>
+  </div>
+  <!-- CHANGE: rewrite these three cards in your own words -->
+  <div class="grid focus">
+    <div class="card reveal"><h3>Cloud Infrastructure</h3><p>Launching and securing servers, storage, and networks on AWS, and understanding how the pieces connect.</p></div>
+    <div class="card reveal"><h3>Deployment and Automation</h3><p>Getting applications from my laptop to a live server, and learning tools like Git, Docker, and Jenkins to make that repeatable.</p></div>
+    <div class="card reveal"><h3>Continuous Learning</h3><p>Building small projects, reading documentation, and working toward real-world cloud skills one step at a time.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ================= TECHNICAL SKILLS ================= -->
+<!-- CHANGE: edit, add or remove any <div class="card skill"> below. Icon = emoji in <i>, name = <span> -->
+<section id="skills">
+<div class="wrap">
+  <h2 class="reveal">Technical Skills</h2>
+  <p class="sub reveal">Tools and technologies I work with.</p>
+
+  <h3 class="cat reveal">Cloud Computing</h3>
+  <div class="grid">
+    <div class="card skill reveal"><i>☁️</i><span>Amazon Web Services (AWS)</span></div>
+    <div class="card skill reveal"><i>🖥️</i><span>Amazon EC2</span></div>
+    <div class="card skill reveal"><i>🪣</i><span>Amazon S3</span></div>
+    <div class="card skill reveal"><i>🔐</i><span>IAM</span></div>
+    <div class="card skill reveal"><i>🌐</i><span>VPC</span></div>
+  </div>
+
+  <h3 class="cat reveal">Operating Systems</h3>
+  <div class="grid">
+    <div class="card skill reveal"><i>🐧</i><span>Linux</span></div>
+    <div class="card skill reveal"><i>🪟</i><span>Windows Server</span></div>
+    <div class="card skill reveal"><i>⌨️</i><span>Command Line Interface</span></div>
+  </div>
+
+  <h3 class="cat reveal">Programming and Web Technologies</h3>
+  <div class="grid">
+    <div class="card skill reveal"><i>📄</i><span>HTML</span></div>
+    <div class="card skill reveal"><i>🎨</i><span>CSS</span></div>
+    <div class="card skill reveal"><i>⚡</i><span>JavaScript</span></div>
+    <div class="card skill reveal"><i>🐍</i><span>Python</span></div>
+  </div>
+
+  <h3 class="cat reveal">DevOps and Other Tools</h3>
+  <div class="grid">
+    <div class="card skill reveal"><i>🔀</i><span>Git and GitHub</span></div>
+    <div class="card skill reveal"><i>🐳</i><span>Docker</span></div>
+    <div class="card skill reveal"><i>⚙️</i><span>Jenkins</span></div>
+    <div class="card skill reveal"><i>📡</i><span>Networking</span></div>
+    <div class="card skill reveal"><i>🧩</i><span>IIS Web Server</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<!-- CHANGE: all placeholder details. Copy a <div class="tl"> block to add more entries -->
+<section id="education">
+<div class="wrap">
+  <h2 class="reveal">Education</h2>
+  <p class="sub reveal">My academic journey so far.</p>
+  <div class="timeline">
+    <div class="tl card reveal">
+      <h3>Graduation: B.Com (Computer Application)</h3>
+      <p>College: C.T. Bora College</p>
+      <p>University: Savitribai Phule Pune Uneversity</p>
+      <p>Duration: 2027</p>
+      <p>CGPA / Percentage: 8.56</p>
+    </div>
+    <div class="tl card reveal">
+      <h3>Higher Secondary Education</h3>
+      <p>College: Vijayamala Junior College, Shirur</p>
+      <p>Passing Year: 2023-24</p>
+      <p>Percentage: 66.33%</p>
+    </div>
+    <div class="tl card reveal">
+      <h3>Secondary Education</h3>
+      <p>School: New English School, Malthan</p>
+      <p>Passing Year: 2021-22</p>
+      <p>Percentage: 75.45%</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<!-- CHANGE: titles, descriptions, badges, features and the two links in each card (replace the "#" placeholders) -->
+<section id="projects">
+<div class="wrap">
+  <h2 class="reveal">Projects and Demonstrations</h2>
+  <p class="sub reveal">Hands-on work you can explore.</p>
+  <div class="grid wide">
+
+    <!-- PROJECT 1 -->
+    <article class="card proj reveal">
+      <h3>Personal Portfolio Deployment on AWS</h3>
+      <p>A responsive personal portfolio website deployed on an AWS EC2 Windows Server instance using IIS Web Server.</p>
+      <div class="badges"><span class="badge">AWS EC2</span><span class="badge">Windows Server</span><span class="badge">IIS</span><span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JavaScript</span></div>
+      <ul><li>Responsive, mobile-friendly design</li><li>Hosted on an EC2 instance with IIS</li><li>Publicly reachable over HTTP</li></ul>
+      <!-- CHANGE: adjust these steps to match what you actually did -->
+      <details><summary>How it was deployed</summary>
+        <ol><li>Launch a Windows Server EC2 instance.</li><li>Allow HTTP (port 80) in the security group.</li><li>Install the IIS Web Server role.</li><li>Copy the site files into the IIS web root.</li><li>Open the instance's public address in a browser.</li></ol>
+      </details>
+      <div class="cta">
+        <a class="btn" href="#" target="_blank" rel="noopener">GitHub Source Code</a> <!-- CHANGE: GitHub link -->
+        <a class="btn primary" href="#" target="_blank" rel="noopener">Live Demo</a> <!-- CHANGE: live demo link -->
+      </div>
+    </article>
+
+    <!-- PROJECT 2 -->
+    <article class="card proj reveal">
+      <span class="tag">Sample: replace with your project</span>
+      <h3>Static Website Hosting</h3>
+      <p>Your Project Description.</p>
+      <div class="badges"><span class="badge">Your Technologies</span></div>
+      <ul><li>Your Feature 1</li><li>Your Feature 2</li><li>Your Feature 3</li></ul>
+      <details><summary>What I learned</summary><p style="margin-top:8px">Your Learning Outcome.</p></details>
+      <div class="cta">
+        <a class="btn" href="#" target="_blank" rel="noopener">GitHub Source Code</a>
+        <a class="btn primary" href="https://lnkd.in/p/gR7ZjS_7" target="_blank" rel="noopener">Live Demo</a>
+      </div>
+    </article>
+
+    <!-- PROJECT 3 -->
+    <article class="card proj reveal">
+      <!-- CHANGE: write the real description, technologies and features of this project -->
+      <h3>Smart Agricultural System</h3>
+      <p>Your Project Description.</p>
+      <div class="badges"><span class="badge">Your Technologies</span></div>
+      <ul><li>Your Feature 1</li><li>Your Feature 2</li><li>Your Feature 3</li></ul>
+      <div class="cta">
+        <a class="btn" href="#" target="_blank" rel="noopener">GitHub Source Code</a>
+        <a class="btn primary" href="#" target="_blank" rel="noopener">Live Demo</a>
+      </div>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<!-- ================= CERTIFICATIONS AND ACHIEVEMENTS ================= -->
+<!-- CHANGE: certification details. Copy a <div class="card cert"> to add more -->
+<section id="certifications">
+<div class="wrap">
+  <h2 class="reveal">Certifications and Achievements</h2>
+  <p class="sub reveal">Only add credentials you have actually earned.</p>
+  <div class="grid">
+    <!-- CHANGE: when you earn a certificate, copy this card and fill it in (name, organization, date, ID, verify link) -->
+    <div class="card cert reveal">
+      <h3>Certifications</h3>
+      <p>No certifications yet. This section will be updated as I complete them.</p>
+    </div>
+  </div>
+  </div>
+  <!-- CHANGE: add your own items to each list, or delete the ones you don't need -->
+  <div class="grid" style="margin-top:22px">
+    <div class="card extra reveal"><h3>Training Programs</h3><ul><li>Nothing added yet</li></ul></div>
+    <div class="card extra reveal"><h3>Internships</h3><ul><li>Nothing added yet</li></ul></div>
+    <div class="card extra reveal"><h3>Workshops</h3><ul><li>Nothing added yet</li></ul></div>
+    <div class="card extra reveal"><h3>Hackathons</h3><ul><li>Nothing added yet</li></ul></div>
+    <div class="card extra reveal"><h3>Achievements</h3><ul><li>Nothing added yet</li></ul></div>
+  </div>
+</div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+<div class="wrap">
+  <h2 class="reveal">Contact</h2>
+  <p class="sub reveal">Have an opportunity or a question? Send me a message.</p>
+  <div class="contact">
+    <!-- CHANGE: contact details -->
+    <div class="info card reveal">
+      <p><b>Email</b><a href="mailto:wavhalshruti34@gmail.com">wavhalshruti34@gmail.com</a></p>
+      <p><b>Phone</b>7387935214</p>
+      <p><b>Location</b>Pune </p>
+      <p><b>LinkedIn</b><a href="https://www.linkedin.com/in/your-linkedin-profile" target="_blank" rel="noopener">Your LinkedIn Profile</a></p>
+      <p><b>GitHub</b><a href="https://github.com/your-github-username" target="_blank" rel="noopener">Your GitHub Profile</a></p>
+    </div>
+    <!-- No backend: the form opens the visitor's email app (mailto) -->
+    <form class="card reveal" id="form" novalidate>
+      <div><label for="fn">Your Name</label><input id="fn" autocomplete="name"><span class="err"></span></div>
+      <div><label for="fe">Your Email</label><input id="fe" type="email" autocomplete="email"><span class="err"></span></div>
+      <div><label for="fs">Subject</label><input id="fs"><span class="err"></span></div>
+      <div><label for="fm">Message</label><textarea id="fm"></textarea><span class="err"></span></div>
+      <button class="btn primary" type="submit">Send Message</button>
+      <p id="status" role="status"></p>
+    </form>
+  </div>
+</div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+<div class="wrap">
+  <div class="fgrid">
+    <div>
+      <h4>Shruti Wavhal</h4>
+      <p style="color:var(--muted)">Aspiring Cloud Application Developer focused on cloud computing, DevOps, and web development.</p>
+      <div class="social" style="margin-top:14px">
+        <a href="https://www.linkedin.com/in/your-linkedin-profile" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9.75h4V21H3zM9.75 9.75h3.83v1.54h.05c.53-1 1.84-2.07 3.78-2.07 4.04 0 4.79 2.66 4.79 6.12V21h-4v-4.9c0-1.17-.02-2.67-1.63-2.67s-1.88 1.27-1.88 2.59V21h-4z"/></svg></a>
+        <a href="https://github.com/your-github-username" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul><li><a href="#home">Home</a></li><li><a href="#about">About Me</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#projects">Projects</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li></ul>
+    </div>
+    <div>
+      <h4>Email</h4>
+      <p><a href="mailto:wavhalshruti34@gmail.com" style="color:var(--muted)">wavhalshruti34@gmail.com</a></p>
+      <a class="btn" href="#home" style="margin-top:16px">Back to Top</a>
+    </div>
+  </div>
+  <div class="fbot">
+    <span>© 2026 Shruti Wavhal. All Rights Reserved.</span>
+    <span>Designed and Developed by Shruti Wavhal.</span>
+  </div>
+</div>
+</footer>
+
+<script>
+/* ===== SETTINGS YOU MAY EDIT ===== */
+const phrases = ["Cloud Computing", "DevOps", "Web Development"]; // CHANGE: animated interests
+const CONTACT_EMAIL = "wavhalshruti34@gmail.com";                   // CHANGE: where contact-form emails go
+
+/* ===== THEME TOGGLE (remembers choice when the browser allows it) ===== */
+const root = document.documentElement, themeBtn = document.getElementById("themeBtn");
+function setTheme(t){ root.dataset.theme = t; themeBtn.textContent = t === "dark" ? "🌙" : "☀️"; try{ localStorage.setItem("theme", t); }catch(e){} }
+let saved = null; try{ saved = localStorage.getItem("theme"); }catch(e){}
+setTheme(saved || "dark");
+themeBtn.onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+
+/* ===== MOBILE MENU ===== */
+const links = document.getElementById("links"), menuBtn = document.getElementById("menuBtn");
+menuBtn.onclick = () => { const o = links.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); };
+links.addEventListener("click", e => { if(e.target.tagName === "A"){ links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
+
+/* ===== ACTIVE NAV LINK ===== */
+const navLinks = [...links.querySelectorAll("a")];
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting) navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("main section").forEach(s => spy.observe(s));
+
+/* ===== SECTION ENTRANCE ANIMATION ===== */
+const rev = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("show"); rev.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => rev.observe(el));
+
+/* ===== SCROLL PROGRESS BAR ===== */
+const bar = document.getElementById("bar");
+addEventListener("scroll", () => { const h = document.documentElement; bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%"; }, { passive: true });
+
+/* ===== TYPING ANIMATION ===== */
+const typed = document.getElementById("typed"); let p = 0, c = 0, del = false;
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){ typed.textContent = phrases.join(", "); }
+else (function tick(){
+  const w = phrases[p];
+  typed.textContent = w.slice(0, c += del ? -1 : 1);
+  let d = del ? 45 : 90;
+  if(!del && c === w.length){ del = true; d = 1400; }
+  else if(del && c === 0){ del = false; p = (p + 1) % phrases.length; d = 400; }
+  setTimeout(tick, d);
+})();
+
+/* ===== PROFILE PHOTO FALLBACK (shows a blank circle if profile.jpg is missing) ===== */
+document.querySelector(".photo img").addEventListener("error", e => { e.target.removeAttribute("alt"); });
+
+/* ===== CONTACT FORM (mailto, with validation) ===== */
+const form = document.getElementById("form"), status = document.getElementById("status");
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const [n, em, s, m] = ["fn","fe","fs","fm"].map(id => document.getElementById(id));
+  const rules = [
+    [n, n.value.trim().length >= 2, "Enter your name (at least 2 characters)."],
+    [em, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()), "Enter a valid email address."],
+    [s, s.value.trim().length >= 3, "Enter a subject (at least 3 characters)."],
+    [m, m.value.trim().length >= 10, "Enter a message (at least 10 characters)."]
+  ];
+  let ok = true;
+  rules.forEach(([f, valid, msg]) => { f.parentElement.querySelector(".err").textContent = valid ? "" : msg; f.setAttribute("aria-invalid", !valid); if(!valid) ok = false; });
+  if(!ok){ status.textContent = "Please fix the highlighted fields."; return; }
+  const body = encodeURIComponent(m.value.trim() + "\n\nFrom: " + n.value.trim() + " (" + em.value.trim() + ")");
+  status.textContent = "Opening your email app. Press Send there to deliver the message.";
+  location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(s.value.trim()) + "&body=" + body;
+});
+</script>
+</body>
+</html>
